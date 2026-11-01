@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<script src="./image-slot.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #F4EEE7; }
+  a { color: #4A382E; text-decoration: none; }
+  a:hover { color: #A99788; }
+  ::selection { background: #D9CBBE; }
+  :focus-visible { outline: 2px solid #4A382E; outline-offset: 3px; }
+  details summary::-webkit-details-marker { display: none; }
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="width: {{ pageWidth }}; max-width: 100%; margin: 0 auto; background: #F4EEE7; color: #4A382E; font-family: 'Jost', sans-serif; font-size: 16px; line-height: 1.6; overflow: hidden; position: relative;">
+
+  <header style="position: sticky; top: 0; z-index: 30; background: #F4EEE7; border-bottom: 1px solid #D9CBBE;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: {{ headerPad }}; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="#top" style="display: flex; align-items: baseline; gap: 10px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; letter-spacing: 0.04em; color: #4A382E;">
+        <span>GM</span><span style="color: #A99788; font-weight: 500;">/</span><span style="font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.32em;">GYMMONI</span>
+      </a>
+      <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+        <nav style="display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;">
+          <a href="#ueber-mich">Über mich</a>
+          <a href="#angebote">Personal Training</a>
+          <a href="#angebote">Online Coaching</a>
+          <a href="#angebote">Classes &amp; Afroletics</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontakt" style="background: #4A382E; color: #FFFFFF; padding: 11px 20px; border-radius: 14px;">Kontakt / Buchen</a>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menü" style="width: 44px; height: 44px; border: 1px solid #D9CBBE; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; padding: 0;">
+          <span style="width: 18px; height: 1.5px; background: #4A382E;"></span>
+          <span style="width: 18px; height: 1.5px; background: #4A382E;"></span>
+          <span style="width: 18px; height: 1.5px; background: #4A382E;"></span>
+        </button>
+      </sc-if>
+    </div>
+    <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
+      <nav style="padding: 6px 20px 22px; display: flex; flex-direction: column; font-size: 15px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-top: 1px solid #D9CBBE; background: #F4EEE7;">
+        <a href="#ueber-mich" onClick="{{ closeMenu }}" style="padding: 14px 0; border-bottom: 1px solid #D9CBBE;">Über mich</a>
+        <a href="#angebote" onClick="{{ closeMenu }}" style="padding: 14px 0; border-bottom: 1px solid #D9CBBE;">Personal Training</a>
+        <a href="#angebote" onClick="{{ closeMenu }}" style="padding: 14px 0; border-bottom: 1px solid #D9CBBE;">Online Coaching</a>
+        <a href="#angebote" onClick="{{ closeMenu }}" style="padding: 14px 0; border-bottom: 1px solid #D9CBBE;">Classes &amp; Afroletics</a>
+        <a href="#faq" onClick="{{ closeMenu }}" style="padding: 14px 0; border-bottom: 1px solid #D9CBBE;">FAQ</a>
+        <a href="#kontakt" onClick="{{ closeMenu }}" style="margin-top: 16px; background: #4A382E; color: #FFFFFF; padding: 15px 20px; border-radius: 14px; text-align: center;">Kontakt / Buchen</a>
+      </nav>
+    </sc-if>
+  </header>
+
+  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: {{ heroPad }}; display: grid; grid-template-columns: {{ heroCols }}; gap: {{ heroGap }}; align-items: center;">
+    <div style="order: {{ heroTextOrder }}; display: flex; flex-direction: column; gap: 22px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #7d6a5c;">Movement · Mindset · Music</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h1Size }}; line-height: 0.98; letter-spacing: 0.005em; text-transform: uppercase;">Stronger body.<br>Stronger mind.<br><em style="font-style: italic; color: #7d6a5c;">Your way.</em></h1>
+      <p style="margin: 0; font-size: {{ leadSize }}; line-height: 1.6; max-width: 46ch; text-wrap: pretty;">Individuelles Personal Training und Online Coaching in Wien – für mehr Kraft, bessere Technik und nachhaltigen Fortschritt. 1% better every day.</p>
+      <div style="display: flex; flex-direction: {{ btnDir }}; gap: 12px; margin-top: 6px;">
+        <a href="#kontakt" style="background: #4A382E; color: #FFFFFF; padding: 17px 26px; border-radius: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;">Kennenlerngespräch anfragen</a>
+        <a href="#angebote" style="border: 1px solid #4A382E; color: #4A382E; padding: 16px 26px; border-radius: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center;">Angebote entdecken</a>
+      </div>
+    </div>
+    <div style="order: {{ heroPhotoOrder }}; position: relative; background: #D9CBBE; border-radius: 28px; height: {{ heroPhotoH }}; overflow: hidden; display: flex; justify-content: center; align-items: flex-end;">
+      <span style="position: absolute; top: 22px; left: 24px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #4A382E;">1% better every day</span>
+      <img src="uploads/pasted-1788207876885-0.png" alt="Monika, GymMoni" style="display: block; height: 96%; width: auto; max-width: none;">
+    </div>
+  </section>
+
+  <section id="angebote" style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }};">
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 34px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #7d6a5c;">Angebote</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h2Size }}; line-height: 1.02; text-transform: uppercase;">Finde dein Training</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: {{ col3 }}; gap: 22px;">
+      <sc-for list="{{ offers }}" as="o" hint-placeholder-count="3">
+        <article style="background: #FFFFFF; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="position: relative; height: {{ offerImgH }}; margin: 10px 10px 0; border-radius: 20px; overflow: hidden; background: {{ o.tint }};">
+            <image-slot id="{{ o.slot }}" shape="rect" placeholder="{{ o.photo }}"></image-slot>
+          </div>
+          <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;">{{ o.title }}</span>
+            <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.2; text-wrap: pretty;">{{ o.claim }}</p>
+            <p style="margin: 0; font-size: 15px; color: #6b574b; text-wrap: pretty;">{{ o.body }}</p>
+            <a href="#kontakt" style="margin-top: auto; padding-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; display: flex; align-items: center; gap: 8px;">Mehr erfahren <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }};">
+    <div style="background: #FFFFFF; border-radius: 28px; padding: {{ boxPad }}; display: grid; grid-template-columns: {{ benefitCols }}; gap: {{ benefitGap }};">
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h2Size }}; line-height: 1.05; text-wrap: balance;">Dein Fortschritt beginnt mit einem Plan, der zu dir passt.</h2>
+      <div style="display: grid; grid-template-columns: {{ col2 }}; gap: 26px 30px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A382E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          <span style="font-size: 15px; font-weight: 600;">Technik statt blindem Wiederholen</span>
+          <span style="font-size: 15px; color: #6b574b;">Saubere Ausführung, Körpergefühl und sinnvolle Progression.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A382E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          <span style="font-size: 15px; font-weight: 600;">Kraft + Funktion</span>
+          <span style="font-size: 15px; color: #6b574b;">Freie Gewichte, Bodyweight, Calisthenics und Mobilität sinnvoll kombinieren.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A382E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+          <span style="font-size: 15px; font-weight: 600;">Individuell statt 08/15</span>
+          <span style="font-size: 15px; color: #6b574b;">Training passend zu Ziel, Level und Alltag.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A382E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          <span style="font-size: 15px; font-weight: 600;">Movement • Mindset • Music</span>
+          <span style="font-size: 15px; color: #6b574b;">Leistungsfähigkeit, Selbstvertrauen und Freude an Bewegung.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber-mich" style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }}; display: grid; grid-template-columns: {{ aboutCols }}; gap: {{ heroGap }}; align-items: center;">
+    <div style="position: relative; border-radius: 28px; overflow: hidden; height: {{ aboutImgH }}; background: #D9CBBE; border: 10px solid #D9CBBE;">
+      <img src="uploads/pasted-1788204598304-0.png" alt="Monika beim Training" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 20px;">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #7d6a5c;">Über mich</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h2Size }}; line-height: 1.02;">Hi, ich bin Monika</h2>
+      <p style="margin: 0; font-size: {{ bodySize }}; text-wrap: pretty;">Diplomierte Fitnesstrainerin und die Person hinter GymMoni. Meine Begeisterung für Training begann mit dem Wunsch, meinen eigenen Körper besser zu verstehen. Nach einem Unfall in meiner Kindheit und wiederkehrenden Beschwerden wurde mir klar, wie wertvoll gezielter Kraftaufbau, gute Technik und Körperkontrolle sind.</p>
+      <p style="margin: 0; font-size: {{ bodySize }}; color: #6b574b; text-wrap: pretty;">Heute kombiniere ich klassisches Krafttraining mit funktionellen Übungen, Calisthenics und Bewegung zur Musik. Mein Ansatz: individuell, technisch sauber und alltagstauglich. Nicht Perfektion von heute auf morgen, sondern Fortschritt, der bleibt.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;">
+        <span style="border: 1px solid #A99788; border-radius: 999px; padding: 6px 14px; font-size: 13px;">Dipl. Fitnesstrainerin</span>
+        <span style="border: 1px solid #A99788; border-radius: 999px; padding: 6px 14px; font-size: 13px;">Afroletics Instructorin</span>
+        <span style="border: 1px solid #A99788; border-radius: 999px; padding: 6px 14px; font-size: 13px;">Calisthenics-Master-Ausbildung</span>
+      </div>
+      <a href="#kontakt" style="align-self: flex-start; margin-top: 6px; border: 1px solid #4A382E; padding: 15px 24px; border-radius: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Meine Story lesen</a>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }};">
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 34px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #7d6a5c;">So arbeiten wir zusammen</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h2Size }}; line-height: 1.02; text-transform: uppercase;">In vier Schritten zum Plan</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: {{ stepsCols }}; gap: 22px;">
+      <div style="background: #E8DFD5; border-radius: 28px; padding: {{ stepsPad }}; display: flex; flex-direction: column;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 20px 0; border-bottom: {{ s.border }};">
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1; font-weight: 600;">{{ s.n }}</span>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 17px; font-weight: 600;">{{ s.title }}</span>
+              <span style="font-size: 15px; color: #6b574b;">{{ s.text }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position: relative; border-radius: 28px; overflow: hidden; min-height: {{ stepImgH }}; background: #D9CBBE;">
+        <image-slot id="gm-foto-07" shape="rect" placeholder="Foto 07 · Calisthenics Skill"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }};">
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 34px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #7d6a5c;">Stimmen aus dem Coaching</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h2Size }}; line-height: 1.02; text-transform: uppercase;">Was Kund:innen sagen</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: {{ col3 }}; gap: 22px;">
+      <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+        <figure style="margin: 0; border: 1px dashed #A99788; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 180px;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 0.5; color: #7d6a5c;">“</span>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; line-height: 1.35; color: #7d6a5c;">Freigegebenes Testimonial folgt.</blockquote>
+          <figcaption style="margin-top: auto; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d6a5c;">{{ q }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="faq" style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }}; display: grid; grid-template-columns: {{ faqCols }}; gap: {{ heroGap }};">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #7d6a5c;">FAQ</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ h2Size }}; line-height: 1.02; text-transform: uppercase;">Häufige Fragen</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid #D9CBBE;">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="border-bottom: 1px solid #D9CBBE;">
+          <button onClick="{{ f.toggle }}" style="width: 100%; background: none; border: 0; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; text-align: left; font-family: 'Jost', sans-serif; font-size: 17px; font-weight: 500; color: #4A382E;">
+            <span>{{ f.q }}</span>
+            <span style="flex: none; width: 30px; height: 30px; border-radius: 999px; border: 1px solid #A99788; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1;">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 0 46px 22px 0; font-size: 15px; color: #6b574b;">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="kontakt" style="max-width: 1240px; margin: 0 auto; padding: {{ secPad }};">
+    <div style="background: #4A382E; color: #F4EEE7; border-radius: 28px; padding: {{ ctaPad }}; display: flex; flex-direction: column; align-items: {{ ctaAlign }}; text-align: {{ ctaText }}; gap: 18px;">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #D9CBBE;">Personal Training Wien · Online Coaching</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: {{ ctaSize }}; line-height: 1; text-transform: uppercase; color: #FFFFFF;">Ready to get 1% better?</h2>
+      <a href="#kontakt" style="margin-top: 8px; background: #F4EEE7; color: #4A382E; padding: 17px 28px; border-radius: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Jetzt Kennenlerngespräch anfragen</a>
+    </div>
+  </section>
+
+  <footer style="max-width: 1240px; margin: 0 auto; padding: {{ footPad }}; display: flex; flex-direction: {{ footDir }}; justify-content: space-between; gap: 22px; border-top: 1px solid #D9CBBE; margin-top: 40px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.04em;">GM / <span style="font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 0.32em;">GYMMONI</span></span>
+      <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #7d6a5c;">Movement · Mindset · Music</span>
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; gap: 14px 24px; font-size: 14px; align-items: center;">
+      <a href="#top">Instagram</a>
+      <a href="#top">TikTok</a>
+      <a href="#kontakt">E-Mail</a>
+      <a href="#top">Impressum</a>
+      <a href="#top">Datenschutz</a>
+      <a href="#top">Cookie-Einstellungen</a>
+    </nav>
+  </footer>
+  <div style="height: {{ stickySpace }};"></div>
+
+  <sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 20px 16px; background: linear-gradient(180deg, rgba(244,238,231,0) 0%, #F4EEE7 40%); display: flex; justify-content: center;">
+      <a href="#kontakt" style="width: 100%; max-width: 390px; background: #4A382E; color: #FFFFFF; padding: 16px 20px; border-radius: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; box-shadow: 0 10px 24px rgba(74,56,46,0.22);">Jetzt anfragen</a>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto&quot;,&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Auto&quot;,&quot;tsType&quot;:&quot;\&quot;Auto\&quot; | \&quot;Desktop\&quot; | \&quot;Mobile\&quot;&quot;},&quot;stickyCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { w: 1280, menu: false, open: 0 };
+  rootRef = React.createRef();
+  componentDidMount() {
+    const measure = () => {
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      if (w !== this.state.w) this.setState({ w });
+    };
+    this._h = measure;
+    measure();
+    requestAnimationFrame(measure);
+    window.addEventListener('resize', measure);
+    this._ro = new ResizeObserver(measure);
+    this._ro.observe(document.documentElement);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._h); this._ro && this._ro.disconnect(); }
+  renderVals() {
+    const mode = this.props.layout ?? 'Auto';
+    const m = mode === 'Mobile' ? true : mode === 'Desktop' ? false : this.state.w < 820;
+    const sticky = m && (this.props.stickyCta ?? true);
+    const compactNav = m || (mode !== 'Desktop' && this.state.w < 1120);
+    const faqData = [
+      ['Brauche ich Trainingserfahrung?', 'Nein. Das Training wird an dein Level und deine Ziele angepasst.'],
+      ['Wo findet das Personal Training statt?', 'In Wien, je nach vereinbartem Standort und verfügbaren Trainingsmöglichkeiten.'],
+      ['Wie startet Online Coaching?', 'Mit einem Kennenlernen und der Abstimmung deiner Ziele und Rahmenbedingungen.'],
+      ['Kann ich einen Kurs als Anfänger:in besuchen?', 'Bei entsprechend ausgeschriebenen All-Levels-Kursen: ja.'],
+      ['Wie kann ich bezahlen?', 'Die verfügbaren Zahlungsarten werden im Buchungsprozess angezeigt.'],
+      ['Wie funktioniert eine Absage?', 'Die verbindliche Stornoregel wird bei der Buchung transparent ausgewiesen.']
+    ];
+    const steps = [
+      ['01', 'Kennenlernen', 'Ein unverbindliches Gespräch über dich und dein Training.'],
+      ['02', 'Ziel & Ausgangslage', 'Wo du stehst, wo du hinwillst und was dein Alltag zulässt.'],
+      ['03', 'Individueller Plan', 'Training passend zu Ziel, Level und Rahmenbedingungen.'],
+      ['04', 'Training, Feedback & Anpassung', 'Technikfeedback und Progression, Woche für Woche.']
+    ];
+    return {
+      rootRef: this.rootRef,
+      desktop: !compactNav, mobile: compactNav,
+      menuVisible: compactNav && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      showSticky: sticky,
+      stickySpace: sticky ? '84px' : '0px',
+      pageWidth: mode === 'Mobile' ? '390px' : '100%',
+      headerPad: m ? '14px 20px' : '20px 40px',
+      heroPad: m ? '20px 20px 8px' : '64px 40px 40px',
+      heroCols: m ? '1fr' : (this.state.w < 1100 && mode !== 'Desktop' ? 'minmax(0, 1.25fr) minmax(0, 0.75fr)' : 'minmax(0, 1.05fr) minmax(0, 0.95fr)'),
+      heroPhotoH: m ? '440px' : (this.state.w < 1100 && mode !== 'Desktop' ? '520px' : '640px'),
+      heroGap: m ? '28px' : '64px',
+      heroTextOrder: m ? 2 : 1,
+      heroPhotoOrder: m ? 1 : 2,
+      btnDir: m ? 'column' : 'row',
+      h1Size: m ? '46px' : (mode === 'Desktop' ? 84 : Math.round(Math.min(84, Math.max(50, this.state.w * 0.062)))) + 'px',
+      h2Size: m ? '34px' : '50px',
+      leadSize: m ? '16px' : '18px',
+      bodySize: m ? '16px' : '17px',
+      secPad: m ? '56px 20px 0' : '110px 40px 0',
+      col3: m ? '1fr' : 'repeat(3, minmax(0, 1fr))',
+      col2: m ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+      offerImgH: m ? '260px' : '300px',
+      boxPad: m ? '32px 24px' : '56px',
+      benefitCols: m ? '1fr' : 'minmax(0, 0.8fr) minmax(0, 1.2fr)',
+      benefitGap: m ? '30px' : '56px',
+      aboutCols: m ? '1fr' : 'minmax(0, 0.9fr) minmax(0, 1.1fr)',
+      aboutImgH: m ? '420px' : '600px',
+      stepsCols: m ? '1fr' : 'minmax(0, 1.3fr) minmax(0, 1fr)',
+      stepsPad: m ? '10px 22px' : '16px 40px',
+      stepImgH: m ? '320px' : '420px',
+      faqCols: m ? '1fr' : 'minmax(0, 0.7fr) minmax(0, 1.3fr)',
+      ctaPad: m ? '44px 24px' : '80px 56px',
+      ctaAlign: m ? 'flex-start' : 'center',
+      ctaText: m ? 'left' : 'center',
+      ctaSize: m ? '42px' : '72px',
+      footPad: m ? '32px 20px' : '36px 40px',
+      footDir: m ? 'column' : 'row',
+      offers: [
+        { title: 'Personal Training', claim: 'Dein Ziel. Dein Training. Meine volle Aufmerksamkeit.', body: '1:1-Einheiten mit Fokus auf Kraft, Technik, Bodyweight Skills und Körperkontrolle. Wien / Partnerstudios.', photo: 'Foto 03 · PT in Aktion', slot: 'gm-foto-03', tint: '#D9CBBE' },
+        { title: 'Online Coaching', claim: 'Dein Coaching – egal, wo du trainierst.', body: 'Individueller Plan, regelmäßige Check-ins, Videoanalyse und Anpassungen.', photo: 'Foto 04 · Trainingsplanung', slot: 'gm-foto-04', tint: '#E8DFD5' },
+        { title: 'Classes & Afroletics', claim: 'Move together. Grow together.', body: 'Gruppentraining und Afroletics – Energie, Bewegung und Community.', photo: 'Foto 05 · Gruppentraining', slot: 'gm-foto-05', tint: '#D9CBBE' }
+      ],
+      steps: steps.map((s, i) => ({ n: s[0], title: s[1], text: s[2], border: i < 3 ? '1px solid #D9CBBE' : '0' })),
+      quotes: ['Testimonial 1', 'Testimonial 2', 'Testimonial 3'],
+      faqs: faqData.map((f, i) => ({ q: f[0], a: f[1], open: this.state.open === i, sign: this.state.open === i ? '−' : '+', toggle: () => this.setState(s => ({ open: s.open === i ? -1 : i })) }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

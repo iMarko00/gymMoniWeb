@@ -1,66 +1,177 @@
-<header class="site-header page-width">
-  <a class="brand" href="#top">GymMoni</a>
-  <nav aria-label="Main navigation">
-    <a href="#about">About</a><a href="#programs">Programs</a><a href="#prices">Prices</a><a href="#journal">Journal</a>
-  </nav>
-  <a class="btn btn-secondary" href="#contact">Contact</a>
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="wordmark" href="#top" aria-label="GymMoni – zur Startseite">
+      <span>GM</span><span class="wordmark-slash">/</span><span class="wordmark-name">GYMMONI</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Hauptnavigation">
+      @for (item of nav; track item.label) { <a [href]="item.href">{{ item.label }}</a> }
+      <a class="btn btn-primary btn-sm" href="#kontakt">Kontakt / Buchen</a>
+    </nav>
+    <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-controls="mobile-menu" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  @if (menuOpen) {
+    <nav id="mobile-menu" class="nav-mobile" aria-label="Hauptnavigation">
+      @for (item of nav; track item.label) { <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a> }
+      <a class="btn btn-primary" href="#kontakt" (click)="closeMenu()">Kontakt / Buchen</a>
+    </nav>
+  }
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">Customized</span>
-      <h1>Train with a coach who knows your name</h1>
-      <p>Personal training and online coaching for women who want to build real strength - in the studio or wherever you are.</p>
-      <div class="action-row"><a class="btn btn-primary" href="#contact">Get started</a><a class="btn btn-secondary" href="#programs">See the programs</a></div>
+<main>
+  <section id="top" class="container hero">
+    <div class="hero-text">
+      <span class="eyebrow">Movement · Mindset · Music</span>
+      <h1>Stronger body.<br>Stronger mind.<br><em>Your way.</em></h1>
+      <p class="lead">Individuelles Personal Training und Online Coaching in Wien – für mehr Kraft, bessere Technik und nachhaltigen Fortschritt. 1% better every day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#kontakt">Kennenlerngespräch anfragen</a>
+        <a class="btn btn-outline" href="#angebote">Angebote entdecken</a>
+      </div>
     </div>
-    <img class="hero-photo" src="assets/moni-hero-cutout.png" alt="Moni, GymMoni fitness coach">
-  </section>
-
-  <div class="ticker" aria-label="New block starts every Monday"><div class="ticker-track">
-    @for (item of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; track item) { <span>{{ item % 2 ? 'New block starts every Monday' : '·' }}</span> }
-  </div></div>
-
-  <section id="about" class="section about-grid page-width">
-    <img class="feature-photo" src="assets/moni-original-photo.png" alt="Moni in the studio">
-    <div class="about-copy">
-      <span class="eyebrow eyebrow-dot">About GymMoni</span>
-      <h2>Strength that fits the week you actually have</h2>
-      <p>I've been under the barbell for seven years and coaching for four. I work with women stepping into the weight room for the first time, and with women who have trained for years and finally want structure.</p>
-      <p class="muted">No bootcamps, no diet rules. We build a plan around your schedule and stick with it long enough that it works.</p>
-      <div class="tags"><span class="tag tag-accent">Strength building</span><span class="tag tag-sage">Technique &amp; basics</span><span class="tag tag-outline">Coming back after a break</span></div>
-      <a class="btn btn-primary" href="#programs">Learn more</a>
+    <div class="hero-photo">
+      <span class="hero-photo-note">1% better every day</span>
+      <img src="assets/foto-01-hero-cutout.png" alt="Monika, GymMoni" width="853" height="1518">
     </div>
   </section>
 
-  <section id="programs" class="section page-width">
-    <div class="section-heading"><h2>The programs</h2><p>Three ways in. Every one of them starts with a conversation, not a contract.</p></div>
-    <div class="program-grid">
-      @for (program of programs; track program.title) { <article class="program-card"><div class="program-copy"><span class="card-kicker">{{ program.kicker }}</span><h3>{{ program.title }}</h3><p>{{ program.description }}</p><strong>{{ program.price }}</strong></div><img src="assets/moni-original-photo.png" [alt]="program.title + ' with GymMoni'"></article> }
+  <section id="angebote" class="container section">
+    <div class="section-head">
+      <span class="eyebrow">Angebote</span>
+      <h2 class="upper">Finde dein Training</h2>
+    </div>
+    <div class="grid-3">
+      @for (o of offers; track o.title) {
+        <article class="offer-card">
+          <div class="offer-image photo-slot" [class.tint-light]="o.tint === 'sand-light'">
+            <span>{{ o.photo }}</span>
+          </div>
+          <div class="offer-body">
+            <h3 class="offer-title">{{ o.title }}</h3>
+            <p class="offer-claim">{{ o.claim }}</p>
+            <p class="muted">{{ o.body }}</p>
+            <a class="more-link" href="#kontakt">Mehr erfahren <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      }
     </div>
   </section>
 
-  <section class="section page-width"><h2 class="testimonial-title">Why the women who start, stay</h2><div class="testimonial"><div class="quote-copy"><span class="quote-mark">&ldquo;</span><p>I trained without a plan for two years. Three months in with Moni, I deadlift my own bodyweight - and I actually look forward to Mondays.</p><div><strong>Lena, 29</strong><span>Online coaching, since 2024</span></div></div><img src="assets/moni-original-photo.png" alt="GymMoni client training in the studio"></div></section>
+  <section class="container section">
+    <div class="benefits">
+      <h2>Dein Fortschritt beginnt mit einem Plan, der zu dir passt.</h2>
+      <div class="benefit-grid">
+        @for (b of benefits; track b.title) {
+          <div class="benefit">
+            @switch (b.icon) {
+              @case ('target') { <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> }
+              @case ('activity') { <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> }
+              @case ('user') { <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> }
+              @case ('music') { <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> }
+            }
+            <h3>{{ b.title }}</h3>
+            <p class="muted">{{ b.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
 
-  <section id="journal" class="section page-width"><div class="section-heading"><h2>From the journal</h2><p>Short notes on lifting, eating and staying consistent.</p></div><div class="journal-grid">
-    @for (post of posts; track post.title) { <article class="journal-post"><img src="assets/moni-original-photo.png" alt=""><div><h3>{{ post.title }}</h3><span>{{ post.date }}</span><p>{{ post.excerpt }}</p><a href="#journal">Read more</a></div></article> }
-  </div></section>
+  <section id="ueber-mich" class="container section about">
+    <div class="about-photo">
+      <img src="assets/foto-02-ueber-mich.png" alt="Monika beim Training" width="335" height="597" loading="lazy">
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">Über mich</span>
+      <h2>Hi, ich bin Monika</h2>
+      <p>Diplomierte Fitnesstrainerin und die Person hinter GymMoni. Meine Begeisterung für Training begann mit dem Wunsch, meinen eigenen Körper besser zu verstehen. Nach einem Unfall in meiner Kindheit und wiederkehrenden Beschwerden wurde mir klar, wie wertvoll gezielter Kraftaufbau, gute Technik und Körperkontrolle sind.</p>
+      <p class="muted">Heute kombiniere ich klassisches Krafttraining mit funktionellen Übungen, Calisthenics und Bewegung zur Musik. Mein Ansatz: individuell, technisch sauber und alltagstauglich. Nicht Perfektion von heute auf morgen, sondern Fortschritt, der bleibt.</p>
+      <ul class="pills">
+        @for (q of qualifications; track q) { <li>{{ q }}</li> }
+      </ul>
+      <a class="btn btn-outline about-cta" href="#kontakt">Meine Story lesen</a>
+    </div>
+  </section>
 
-  <section id="prices" class="section page-width"><div class="section-heading"><h2>Your first session is free</h2><p>No packages you can't leave. Monthly, and cancellable monthly.</p></div><div class="price-grid">
-    @for (plan of plans; track plan.name) { <article><strong>{{ plan.price }}</strong><b>{{ plan.name }}</b><span>{{ plan.note }}</span></article> }
-  </div><div class="center-action"><a class="btn btn-primary" href="#contact">Book the free session</a></div></section>
+  <section class="container section">
+    <div class="section-head">
+      <span class="eyebrow">So arbeiten wir zusammen</span>
+      <h2 class="upper">In vier Schritten zum Plan</h2>
+    </div>
+    <div class="steps-layout">
+      <ol class="steps">
+        @for (s of steps; track s.n) {
+          <li>
+            <span class="step-n">{{ s.n }}</span>
+            <div>
+              <h3>{{ s.title }}</h3>
+              <p class="muted">{{ s.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+      <div class="steps-image photo-slot"><span>Foto 07 · Calisthenics Skill</span></div>
+    </div>
+  </section>
 
-  <section id="contact" class="section page-width"><h2 class="testimonial-title">The goal is a body you can rely on</h2><div class="contact-grid"><img src="assets/moni-original-photo.png" alt="Moni at the GymMoni studio"><form class="appointment" #requestForm="ngForm" (ngSubmit)="sendRequest()" novalidate>
-    <div><h3>Make an appointment</h3><p>I answer within a day, usually sooner.</p></div>
-    <label class="field">Name<input class="input" name="name" [(ngModel)]="name" required #nameField="ngModel" placeholder="Your name"></label>
-    @if (submitted && nameField.invalid) { <p class="form-error">Please enter your name.</p> }
-    <label class="field">Email<input class="input" name="email" [(ngModel)]="email" required email #emailField="ngModel" placeholder="you@email.com"></label>
-    @if (submitted && emailField.invalid) { <p class="form-error">Please enter a valid email address.</p> }
-    <label class="field">Preferred day<input class="input" name="preferredDay" [(ngModel)]="preferredDay" placeholder="e.g. Tuesday evening"></label>
-    <label class="field">What are you after?<textarea class="input" name="goal" [(ngModel)]="goal" rows="3" placeholder="A sentence is enough."></textarea></label>
-    <button class="btn btn-primary btn-block" type="submit">Send request</button>
-    @if (requestSent) { <p class="form-success">Thanks, {{ name }}. Your request is ready to send.</p> }
-  </form></div></section>
+  @if (testimonials.length) {
+    <section class="container section">
+      <div class="section-head">
+        <span class="eyebrow">Stimmen aus dem Coaching</span>
+        <h2 class="upper">Was Kund:innen sagen</h2>
+      </div>
+      <div class="grid-3">
+        @for (t of testimonials; track t.author) {
+          <figure class="quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>{{ t.quote }}</blockquote>
+            <figcaption>{{ t.author }}</figcaption>
+          </figure>
+        }
+      </div>
+    </section>
+  }
+
+  <section id="faq" class="container section faq">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="upper">Häufige Fragen</h2>
+    </div>
+    <div class="faq-list">
+      @for (f of faqs; track f.q; let i = $index) {
+        <div class="faq-item">
+          <h3>
+            <button type="button" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaq === i" [attr.aria-controls]="'faq-' + i">
+              <span>{{ f.q }}</span>
+              <span class="faq-sign" aria-hidden="true">{{ openFaq === i ? '−' : '+' }}</span>
+            </button>
+          </h3>
+          @if (openFaq === i) { <p [id]="'faq-' + i" class="muted">{{ f.a }}</p> }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section id="kontakt" class="container section">
+    <div class="cta-band">
+      <span class="eyebrow">Personal Training Wien · Online Coaching</span>
+      <h2>Ready to get 1% better?</h2>
+      <a class="btn btn-light" href="#kontakt">Jetzt Kennenlerngespräch anfragen</a>
+    </div>
+  </section>
 </main>
 
-<footer><div class="footer-main page-width"><div><a class="brand" href="#top">GymMoni</a><p>Coaching for women who want to get strong and keep it. Studio sessions and online, worldwide.</p></div><div><span class="footer-label">Menu</span><div class="footer-menu"><a href="#about">About</a><a href="#programs">Programs</a><a href="#prices">Prices</a><a href="#journal">Journal</a></div></div><div><span class="footer-label">Stay in touch</span><div class="subscribe"><input class="input" type="email" placeholder="Your email"><button class="btn btn-primary" type="button">Subscribe</button></div><p>{{ '@' }}gymmoni · hello{{ '@' }}gymmoni.com</p></div></div><div class="footer-bottom"><div class="page-width"><span>© 2026 GymMoni. All rights reserved.</span><span>Imprint · Privacy</span></div></div></footer>
+<footer class="container site-footer">
+  <div class="footer-brand">
+    <span class="wordmark">GM / <span class="wordmark-name">GYMMONI</span></span>
+    <span class="footer-tagline">Movement · Mindset · Music</span>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    @for (l of footerLinks; track l.label) { <a [href]="l.href">{{ l.label }}</a> }
+  </nav>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-primary" href="#kontakt">Jetzt anfragen</a>
+</div>
