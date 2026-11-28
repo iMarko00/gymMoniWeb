@@ -1,0 +1,293 @@
+<div class="v1">
+  <a class="v1-skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- ─── Masthead ─────────────────────────────────────────── -->
+  <header class="v1-head">
+    <div class="v1-head__in">
+      <a class="v1-brand" href="#top" [attr.aria-label]="c.brand.homeAriaLabel">{{ c.brand.name }}</a>
+      <span class="v1-head__meta mono" aria-hidden="true">Nº 01 · Wien</span>
+
+      <nav class="v1-nav" aria-label="Hauptnavigation">
+        <ul>
+          @for (item of c.nav.items; track item.label) {
+            <li><a class="v1-nav__link mono" [href]="item.href">{{ item.label }}</a></li>
+          }
+        </ul>
+        <a class="v1-nav__cta mono" [href]="c.nav.cta.href">{{ c.nav.cta.label }}</a>
+      </nav>
+
+      <button
+        class="v1-menu-btn mono"
+        type="button"
+        data-menu-toggle
+        aria-controls="v1-menu"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span>{{ c.nav.menuLabel }}</span>
+        <span class="v1-menu-btn__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="v1-menu" id="v1-menu" [class.is-open]="menuOpen" [attr.hidden]="menuOpen ? null : ''">
+      <ul>
+        @for (item of c.nav.items; track item.label; let i = $index) {
+          <li>
+            <a [href]="item.href"><span class="mono">{{ pad(i + 1) }}</span>{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+      <a class="v1-btn" [href]="c.nav.cta.href">{{ c.nav.cta.label }}<span class="v1-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ─── Hero: knockout headline over the B/W portrait ──── -->
+    <section class="v1-hero" [id]="c.hero.id" aria-labelledby="v1-h1">
+      <figure class="v1-hero__fig">
+        <div
+          class="v1-slot v1-hero__slot"
+          data-slot="v1-taste-hero"
+          role="img"
+          [attr.aria-label]="c.hero.imageAlt"
+        ></div>
+        <figcaption class="v1-hero__cap mono" aria-hidden="true">
+          <span>FIG. 01</span><span>48.2082° N, 16.3738° E</span>
+        </figcaption>
+      </figure>
+
+      <div class="v1-hero__top v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 01</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.hero.eyebrow }}</p>
+      </div>
+
+      <div class="v1-hl">
+        <h1 class="v1-hl__ink" id="v1-h1">
+          @for (l of lines; track $index; let i = $index) {
+            <span class="v1-line" [style.--i]="i"><span class="v1-line__in">{{ l.lead }}@if (l.accent) {<em>{{ l.accent }}</em>}</span></span>
+          }
+        </h1>
+        <div class="v1-hl__knock" aria-hidden="true">
+          @for (l of lines; track $index; let i = $index) {
+            <span class="v1-line" [style.--i]="i"><span class="v1-line__in">{{ l.lead }}@if (l.accent) {<em>{{ l.accent }}</em>}</span></span>
+          }
+        </div>
+      </div>
+
+      <div class="v1-hero__foot v1-wrap">
+        <p class="v1-hero__lead">{{ c.hero.lead }}</p>
+        <div class="v1-hero__actions">
+          <a class="v1-btn v1-btn--primary" [href]="c.hero.primaryCta.href">{{ c.hero.primaryCta.label }}<span class="v1-arrow" aria-hidden="true">→</span></a>
+          <a class="v1-link" [href]="c.hero.secondaryCta.href">{{ c.hero.secondaryCta.label }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Ticker ───────────────────────────────────────────── -->
+    <div class="v1-ticker" [class.is-paused]="tickerPaused">
+      <button class="v1-ticker__ctl mono" type="button" (click)="toggleTicker()" [attr.aria-pressed]="tickerPaused">
+        <span aria-hidden="true">{{ tickerPaused ? '▶' : '❚❚' }}</span><span class="v1-sr">Laufband anhalten</span>
+      </button>
+      <div class="v1-ticker__track mono" aria-hidden="true">
+        @for (rep of [0, 1]; track rep) {
+          <span class="v1-ticker__run">
+            @for (t of ticker; track t) {
+              <span>{{ t }}</span><span class="v1-ticker__sep">/</span>
+            }
+          </span>
+        }
+      </div>
+      <p class="v1-sr">{{ ticker.join(' · ') }}</p>
+    </div>
+
+    <!-- ─── Nº 02 Offers ─────────────────────────────────────── -->
+    <section class="v1-sec v1-offers" [id]="c.offers.id" aria-labelledby="v1-offers-h">
+      <div class="v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 02</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.offers.eyebrow }}</p>
+        <hr class="v1-rule" />
+        <h2 class="v1-h2" id="v1-offers-h">{{ c.offers.title }}</h2>
+
+        <ol class="v1-offers__list">
+          @for (o of c.offers.items; track o.title; let i = $index) {
+            <li class="v1-offer">
+              <hr class="v1-rule" />
+              <div class="v1-offer__grid">
+                <span class="v1-offer__n" aria-hidden="true">{{ pad(i + 1) }}</span>
+                <h3 class="v1-offer__title">{{ o.title }}</h3>
+                <div class="v1-offer__copy">
+                  <p class="v1-offer__claim">{{ o.claim }}</p>
+                  <p class="v1-body">{{ o.body }}</p>
+                  <a class="v1-link" [href]="o.cta.href">{{ o.cta.label }}<span class="v1-sr"> zu {{ o.title }}</span></a>
+                </div>
+                <div class="v1-offer__media">
+                  <div
+                    class="v1-slot v1-offer__slot"
+                    [attr.data-slot]="'v1-taste-offer-' + (i + 1)"
+                    role="img"
+                    [attr.aria-label]="o.imageAlt"
+                  ></div>
+                </div>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─── Nº 03 Benefits: 2×2 type block ───────────────────── -->
+    <section class="v1-sec v1-benefits" aria-labelledby="v1-benefits-h">
+      <div class="v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 03</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.brand.tagline }}</p>
+        <hr class="v1-rule" />
+        <h2 class="v1-h2 v1-h2--long" id="v1-benefits-h">{{ c.benefits.title }}</h2>
+        <ul class="v1-benefits__grid">
+          @for (b of c.benefits.items; track b.title; let i = $index) {
+            <li class="v1-benefit">
+              <span class="v1-benefit__n" aria-hidden="true">{{ pad(i + 1) }}</span>
+              <h3 class="v1-benefit__title">{{ b.title }}</h3>
+              <p class="v1-body">{{ b.text }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─── Nº 04 About ──────────────────────────────────────── -->
+    <section class="v1-sec v1-about" [id]="c.about.id" aria-labelledby="v1-about-h">
+      <div class="v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 04</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.about.eyebrow }}</p>
+        <hr class="v1-rule" />
+        <div class="v1-about__grid">
+          <div class="v1-about__text">
+            <h2 class="v1-h2" id="v1-about-h">{{ c.about.title }}</h2>
+            <p class="v1-lead">{{ c.about.intro }}</p>
+            <p class="v1-body">{{ c.about.body }}</p>
+            <ul class="v1-quals mono">
+              @for (q of c.about.qualifications; track q; let i = $index) {
+                <li><span aria-hidden="true">{{ pad(i + 1) }}</span>{{ q }}</li>
+              }
+            </ul>
+            <a class="v1-link" [href]="c.about.cta.href">{{ c.about.cta.label }}</a>
+          </div>
+          <figure class="v1-about__fig">
+            <div class="v1-slot v1-about__slot" data-slot="v1-taste-about" role="img" [attr.aria-label]="c.about.imageAlt"></div>
+            <figcaption class="mono" aria-hidden="true">FIG. 02 — {{ c.about.qualifications[0] }}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Nº 05 Steps ──────────────────────────────────────── -->
+    <section class="v1-sec v1-steps" aria-labelledby="v1-steps-h">
+      <div class="v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 05</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.steps.eyebrow }}</p>
+        <hr class="v1-rule" />
+        <div class="v1-steps__grid">
+          <figure class="v1-steps__fig">
+            <div class="v1-slot v1-steps__slot" data-slot="v1-taste-steps" role="img" [attr.aria-label]="c.steps.imageAlt"></div>
+            <figcaption class="mono" aria-hidden="true">FIG. 03 — {{ c.steps.imageAlt }}</figcaption>
+          </figure>
+          <div class="v1-steps__text">
+            <h2 class="v1-h2" id="v1-steps-h">{{ c.steps.title }}</h2>
+            <ol class="v1-steps__list">
+              @for (s of c.steps.items; track s.n) {
+                <li class="v1-step">
+                  <span class="v1-step__n" aria-hidden="true">{{ s.n }}</span>
+                  <div>
+                    <h3 class="v1-step__title">{{ s.title }}</h3>
+                    <p class="v1-body">{{ s.text }}</p>
+                  </div>
+                </li>
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Testimonials (only when approved quotes exist) ───── -->
+    @if (c.testimonials.items.length) {
+      <section class="v1-sec v1-quotes" aria-labelledby="v1-quotes-h">
+        <div class="v1-wrap">
+          <p class="v1-kicker mono"><span>Nº —</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.testimonials.eyebrow }}</p>
+          <hr class="v1-rule" />
+          <h2 class="v1-h2" id="v1-quotes-h">{{ c.testimonials.title }}</h2>
+          <ul class="v1-quotes__list">
+            @for (t of c.testimonials.items; track $index) {
+              <li>
+                <blockquote>
+                  <p class="v1-lead">„{{ t.quote }}“</p>
+                  <footer class="mono">{{ t.author }}</footer>
+                </blockquote>
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
+
+    <!-- ─── Nº 06 FAQ ────────────────────────────────────────── -->
+    <section class="v1-sec v1-faq" [id]="c.faq.id" aria-labelledby="v1-faq-h">
+      <div class="v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 06</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.faq.eyebrow }}</p>
+        <hr class="v1-rule" />
+        <div class="v1-faq__grid">
+          <h2 class="v1-h2" id="v1-faq-h">{{ c.faq.title }}</h2>
+          <ul class="v1-faq__list">
+            @for (f of c.faq.items; track f.q; let i = $index) {
+              <li class="v1-faq__item">
+                <h3>
+                  <button
+                    type="button"
+                    class="v1-faq__q"
+                    [id]="'v1-faq-q-' + i"
+                    [attr.aria-expanded]="faqOpen[i]"
+                    [attr.aria-controls]="'v1-faq-a-' + i"
+                    (click)="toggleFaq(i)"
+                  >
+                    <span class="mono" aria-hidden="true">{{ pad(i + 1) }}</span>
+                    <span class="v1-faq__qt">{{ f.q }}</span>
+                    <span class="v1-faq__mark" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div
+                  class="v1-faq__a"
+                  role="region"
+                  [id]="'v1-faq-a-' + i"
+                  [attr.aria-labelledby]="'v1-faq-q-' + i"
+                  [hidden]="!faqOpen[i]"
+                >
+                  <p class="v1-body">{{ f.a }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Nº 07 Closing CTA (the one inverted section) ─────── -->
+    <section class="v1-cta" [id]="c.cta.id" aria-labelledby="v1-cta-h">
+      <div class="v1-wrap">
+        <p class="v1-kicker mono"><span>Nº 07</span><span class="v1-kicker__dash" aria-hidden="true"></span>{{ c.cta.eyebrow }}</p>
+        <hr class="v1-rule" />
+        <h2 class="v1-cta__h" id="v1-cta-h">{{ c.cta.title }}</h2>
+        <div class="v1-cta__row">
+          <a class="v1-btn v1-btn--invert" [href]="c.cta.button.href">{{ c.cta.button.label }}<span class="v1-arrow" aria-hidden="true">→</span></a>
+          <p class="mono v1-cta__note">{{ c.hero.note }}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v1-foot">
+    <div class="v1-wrap">
+      <ul class="v1-foot__links">
+        @for (l of c.footer.links; track l.label) {
+          <li><a class="mono" [href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+      <p class="v1-foot__mast" aria-hidden="true">{{ c.brand.name }}</p>
+      <p class="v1-foot__meta mono"><span>{{ c.brand.tagline }}</span><span>48.2082° N, 16.3738° E</span></p>
+    </div>
+  </footer>
+</div>

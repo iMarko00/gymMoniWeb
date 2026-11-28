@@ -1,0 +1,227 @@
+<div class="v3">
+  <a class="v3-skip" href="#main">Zum Inhalt</a>
+
+  <header class="top">
+    <a class="top__brand" href="#top" [attr.aria-label]="c.brand.homeAriaLabel">{{ c.brand.name }}</a>
+    <span class="top__meta mono" aria-hidden="true">{{ c.brand.tagline }}</span>
+    <nav class="top__nav" aria-label="Hauptnavigation">
+      <ul>
+        @for (l of c.nav.items; track l.label) {
+          <li><a [attr.href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+    </nav>
+    <a class="top__cta" [attr.href]="c.nav.cta.href">{{ c.nav.cta.label }}</a>
+    <button #menuBtn class="top__menu" type="button"
+            aria-controls="v3-menu" [attr.aria-expanded]="menuOpen()"
+            (click)="toggleMenu()">
+      <span>{{ c.nav.menuLabel }}</span>
+      <svg viewBox="0 0 20 12" aria-hidden="true"><path class="l1" d="M0 1h20" /><path class="l2" d="M0 11h20" /></svg>
+    </button>
+  </header>
+
+  <div id="v3-menu" class="menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <nav aria-label="Menü">
+      <ol class="menu__list">
+        @for (l of c.nav.items; track l.label; let i = $index) {
+          <li><span class="mono" aria-hidden="true">{{ pad(i) }}</span><a [attr.href]="l.href">{{ l.label }}</a></li>
+        }
+      </ol>
+      <a class="btn" [attr.href]="c.hero.primaryCta.href">{{ c.hero.primaryCta.label }}</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero: headline left, annotated stipple plate centre-right -->
+    <section class="hero" [id]="c.hero.id" aria-labelledby="v3-h1">
+      <div class="hero__text">
+        <p class="hero__coords mono" aria-hidden="true"><span>48.2082° N</span><span>16.3738° E</span></p>
+        <h1 id="v3-h1" class="hero__title">
+          @for (line of c.hero.headline; track line; let last = $last) {
+            <span [class.is-accent]="last">{{ line }}</span>
+          }
+        </h1>
+        <p class="hero__lead">{{ c.hero.lead }}</p>
+        <div class="hero__actions">
+          <a class="btn" [attr.href]="c.hero.primaryCta.href">
+            {{ c.hero.primaryCta.label }}
+            <svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" /></svg>
+          </a>
+          <a class="link" [attr.href]="c.hero.secondaryCta.href">{{ c.hero.secondaryCta.label }}</a>
+        </div>
+        <p class="hero__tag mono">{{ c.hero.eyebrow }}</p>
+      </div>
+
+      <figure class="plate hero__plate">
+        <div class="stipple hero__slot" data-slot="v3-impeccable-hero" role="img" [attr.aria-label]="c.hero.imageAlt"></div>
+        <svg class="anno" viewBox="0 0 400 500" aria-hidden="true">
+          <!-- limb axes -->
+          <path class="anno__axis fade" d="M160 300 L250 340 L214 428" />
+          <!-- bar path -->
+          <path class="anno__bar fade" d="M196 64 C 206 128, 188 190, 199 252" />
+          <circle class="anno__node" cx="196" cy="64" r="6" />
+          <path class="anno__cross" d="M184 64h24M196 52v24" />
+          <!-- knee angle, 92° between thigh and shin -->
+          <path class="anno__arc draw" pathLength="1" d="M222.6 327.8 A30 30 0 0 0 238.6 367.8" />
+          <circle class="anno__joint" cx="250" cy="340" r="3.5" />
+          <circle class="anno__joint" cx="160" cy="300" r="3.5" />
+          <circle class="anno__joint" cx="214" cy="428" r="3.5" />
+          <!-- leader lines -->
+          <path class="anno__leader draw" pathLength="1" style="--d:1" d="M256 336 L318 296 H400" />
+          <path class="anno__leader draw" pathLength="1" style="--d:0" d="M200 112 L132 82 H0" />
+          <path class="anno__leader draw" pathLength="1" style="--d:2" d="M160 300 L96 346 H0" />
+        </svg>
+        <span class="callout callout--fig mono">Fig. 01 · {{ c.hero.imageAlt }}</span>
+        <span class="callout callout--knee mono" aria-hidden="true">Kniewinkel <b><span data-tick="92">92</span>°</b></span>
+        <span class="callout callout--bar mono" aria-hidden="true">Bar path</span>
+        <span class="callout callout--hip mono" aria-hidden="true">Hüfte</span>
+        <span class="callout callout--set mono" aria-hidden="true">Set 3 × 8<br>Tempo 3-1-1</span>
+      </figure>
+    </section>
+
+    <!-- Offers as spec sheets -->
+    <section class="sec offers" [id]="c.offers.id" aria-labelledby="v3-offers">
+      <div class="sec__head" data-reveal>
+        <h2 id="v3-offers" class="sec__title">{{ c.offers.title }}</h2>
+        <p class="sec__meta mono">{{ c.offers.eyebrow }}</p>
+      </div>
+      <ol class="sheets">
+        @for (o of c.offers.items; track o.title; let i = $index) {
+          <li class="sheet plate" data-reveal>
+            <div class="sheet__fig">
+              <div class="stipple stipple--sm sheet__slot" [attr.data-slot]="'v3-impeccable-offer-' + (i + 1)" role="img" [attr.aria-label]="o.imageAlt"></div>
+              <span class="sheet__fign mono" aria-hidden="true">Fig. 0{{ i + 2 }}</span>
+            </div>
+            <h3 class="sheet__title">{{ o.title }}</h3>
+            <dl class="spec mono">
+              @for (row of specs[i]; track row[0]) {
+                <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>
+              }
+            </dl>
+            <p class="sheet__claim">{{ o.claim }}</p>
+            <p class="sheet__body">{{ o.body }}</p>
+            <a class="link" [attr.href]="o.cta.href" [attr.aria-label]="o.cta.label + ': ' + o.title">{{ o.cta.label }}</a>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- Benefits as a numbered table -->
+    <section class="sec benefits" aria-labelledby="v3-benefits">
+      <h2 id="v3-benefits" class="sec__title benefits__title" data-reveal>{{ c.benefits.title }}</h2>
+      <ol class="table">
+        @for (b of c.benefits.items; track b.title; let i = $index) {
+          <li class="table__row" data-reveal>
+            <span class="table__n mono" aria-hidden="true">{{ pad(i) }}</span>
+            <h3 class="table__k">{{ b.title }}</h3>
+            <p class="table__v">{{ b.text }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- About -->
+    <section class="sec about" [id]="c.about.id" aria-labelledby="v3-about">
+      <figure class="plate about__plate" data-reveal>
+        <div class="stipple about__slot" data-slot="v3-impeccable-about" role="img" [attr.aria-label]="c.about.imageAlt"></div>
+        <figcaption class="mono"><span>Fig. 05</span><span>{{ c.about.imageAlt }}</span></figcaption>
+      </figure>
+      <div class="about__text">
+        <h2 id="v3-about" class="sec__title">{{ c.about.title }}</h2>
+        <p class="sec__meta mono">{{ c.about.eyebrow }}</p>
+        <p class="about__intro">{{ c.about.intro }}</p>
+        <p class="about__body">{{ c.about.body }}</p>
+        <dl class="spec spec--quals mono">
+          @for (q of c.about.qualifications; track q; let i = $index) {
+            <div><dt>Q.{{ pad(i) }}</dt><dd>{{ q }}</dd></div>
+          }
+        </dl>
+        <a class="link" [attr.href]="c.about.cta.href">{{ c.about.cta.label }}</a>
+      </div>
+    </section>
+
+    <!-- Steps as a protocol on one hairline axis -->
+    <section class="sec steps" aria-labelledby="v3-steps">
+      <div class="sec__head" data-reveal>
+        <h2 id="v3-steps" class="sec__title">{{ c.steps.title }}</h2>
+        <p class="sec__meta mono">{{ c.steps.eyebrow }}</p>
+      </div>
+      <div class="steps__grid">
+        <figure class="plate steps__plate" data-reveal>
+          <div class="stipple stipple--sm steps__slot" data-slot="v3-impeccable-steps" role="img" [attr.aria-label]="c.steps.imageAlt"></div>
+          <figcaption class="mono"><span>Fig. 06</span><span>{{ c.steps.imageNote }}</span></figcaption>
+        </figure>
+        <ol class="protocol" data-reveal>
+          @for (s of c.steps.items; track s.n; let i = $index) {
+            <li class="protocol__step" [style.--i]="i">
+              <span class="protocol__node" aria-hidden="true"></span>
+              <span class="protocol__n mono" aria-hidden="true">Phase <span [attr.data-tick]="s.n">{{ s.n }}</span></span>
+              <h3 class="protocol__title">{{ s.title }}</h3>
+              <p>{{ s.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    @if (c.testimonials.items.length) {
+      <section class="sec quotes" aria-labelledby="v3-quotes">
+        <div class="sec__head">
+          <h2 id="v3-quotes" class="sec__title">{{ c.testimonials.title }}</h2>
+          <p class="sec__meta mono">{{ c.testimonials.eyebrow }}</p>
+        </div>
+        <ul class="table">
+          @for (t of c.testimonials.items; track t.author) {
+            <li class="table__row"><blockquote class="table__k">{{ t.quote }}</blockquote><p class="table__v mono">{{ t.author }}</p></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- FAQ as numbered Q/A rows -->
+    <section class="sec faq" [id]="c.faq.id" aria-labelledby="v3-faq">
+      <div class="sec__head" data-reveal>
+        <h2 id="v3-faq" class="sec__title">{{ c.faq.title }}</h2>
+        <p class="sec__meta mono">{{ c.faq.eyebrow }}</p>
+      </div>
+      <ul class="qa">
+        @for (f of c.faq.items; track f.q; let i = $index) {
+          <li class="qa__item" [class.is-open]="openFaq() === i">
+            <h3>
+              <button type="button" class="qa__q" [id]="'v3-q-' + i"
+                      [attr.aria-expanded]="openFaq() === i" [attr.aria-controls]="'v3-a-' + i"
+                      (click)="toggleFaq(i)">
+                <span class="qa__n mono" aria-hidden="true">Q.{{ pad(i) }}</span>
+                <span class="qa__text">{{ f.q }}</span>
+                <svg class="qa__sign" viewBox="0 0 14 14" aria-hidden="true"><path d="M0 7h14" /><path class="v" d="M7 0v14" /></svg>
+              </button>
+            </h3>
+            <div class="qa__a" [id]="'v3-a-' + i" role="region" [attr.aria-labelledby]="'v3-q-' + i">
+              <div><p><span class="mono" aria-hidden="true">A.{{ pad(i) }}</span>{{ f.a }}</p></div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- Closing CTA: the final plate -->
+    <section class="sec cta" [id]="c.cta.id" aria-labelledby="v3-cta">
+      <div class="plate cta__plate" data-reveal>
+        <p class="mono cta__meta"><span>{{ c.cta.eyebrow }}</span><span aria-hidden="true">48.2082° N / 16.3738° E</span></p>
+        <h2 id="v3-cta" class="cta__title">{{ c.cta.title }}</h2>
+        <a class="btn btn--lg" [attr.href]="c.cta.button.href">
+          {{ c.cta.button.label }}
+          <svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" /></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>{{ c.brand.name }} · {{ c.brand.tagline }}</span>
+    <ul>
+      @for (l of c.footer.links; track l.label) { <li><a [attr.href]="l.href">{{ l.label }}</a></li> }
+    </ul>
+    <span aria-hidden="true">48.2082° N / 16.3738° E</span>
+  </footer>
+</div>

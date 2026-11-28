@@ -1,0 +1,288 @@
+<div class="v3">
+  <a class="v3-skip" href="#main">Zum Inhalt springen</a>
+  <div class="v3-cols" aria-hidden="true"></div>
+
+  <!-- ─── Header ───────────────────────────────────────────── -->
+  <header class="v3-head">
+    <div class="v3-head__in">
+      <a class="v3-brand" href="#top" [attr.aria-label]="c.brand.homeAriaLabel">
+        <span class="v3-brand__mark" aria-hidden="true">{{ c.brand.short }}</span>
+        <span class="v3-brand__name">{{ c.brand.name }}</span>
+      </a>
+
+      <nav class="v3-nav" aria-label="Hauptnavigation">
+        <ul>
+          @for (item of c.nav.items; track item.label) {
+            <li><a class="v3-nav__link v3-mono" [href]="item.href">{{ item.label }}</a></li>
+          }
+        </ul>
+        <a class="v3-nav__cta v3-mono" [href]="c.nav.cta.href">{{ c.nav.cta.label }}</a>
+      </nav>
+
+      <button
+        class="v3-menu-btn v3-mono"
+        type="button"
+        data-menu-toggle
+        aria-controls="v3-menu"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span>{{ c.nav.menuLabel }}</span>
+        <span class="v3-menu-btn__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="v3-menu" id="v3-menu" [attr.hidden]="menuOpen ? null : ''">
+      <ol>
+        @for (item of c.nav.items; track item.label; let i = $index) {
+          <li><a [href]="item.href"><span class="v3-mono">{{ pad(i + 1) }}</span>{{ item.label }}</a></li>
+        }
+      </ol>
+      <a class="v3-btn" [href]="c.nav.cta.href">{{ c.nav.cta.label }}</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ─── Hero: headline left, annotated stipple figure centre-right ─ -->
+    <section class="v3-hero" [id]="c.hero.id" aria-labelledby="v3-h1">
+      <div class="v3-wrap v3-hero__grid">
+        <div class="v3-hero__text">
+          <p class="v3-mono v3-coord"><span class="v3-coord__dot" aria-hidden="true"></span>48.2082° N / 16.3738° E · Wien</p>
+          <p class="v3-mono v3-hero__eyebrow">{{ c.hero.eyebrow }}</p>
+          <h1 class="v3-h1" id="v3-h1">
+            @for (line of c.hero.headline; track $index; let last = $last) {
+              <span class="v3-h1__line" [class.is-accent]="last">{{ line }}</span>
+            }
+          </h1>
+          <p class="v3-hero__lead">{{ c.hero.lead }}</p>
+          <div class="v3-hero__actions">
+            <a class="v3-btn" [href]="c.hero.primaryCta.href">{{ c.hero.primaryCta.label }}<span class="v3-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="v3-link" [href]="c.hero.secondaryCta.href">{{ c.hero.secondaryCta.label }}</a>
+          </div>
+        </div>
+
+        <figure class="v3-fig v3-hero__fig">
+          <span class="v3-crop v3-crop--tl" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--tr" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--bl" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--br" aria-hidden="true"></span>
+
+          <div class="v3-slot v3-hero__slot" data-slot="v3-taste-hero" role="img" [attr.aria-label]="c.hero.imageAlt"></div>
+
+          <!-- Annotation layer: real SVG + HTML, stays when the illustration lands -->
+          <svg class="v3-anno" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+            <line class="v3-anno__ground" x1="40" y1="468" x2="360" y2="468" pathLength="1" style="--d: 0" />
+            <!-- bar path -->
+            <path class="v3-anno__bar" d="M250 70 C 238 150, 258 230, 244 300" pathLength="1" style="--d: 1" />
+            <circle class="v3-anno__node v3-anno__node--c" cx="250" cy="70" r="4" />
+            <circle class="v3-anno__node v3-anno__node--c" cx="244" cy="300" r="4" />
+            <path class="v3-anno__lead" d="M254 66 L 270 50 H 292" pathLength="1" style="--d: 2" />
+            <!-- hip angle -->
+            <path class="v3-anno__leg" d="M180.6 279 L 159 335 L 216.3 352.6" pathLength="1" style="--d: 3" />
+            <path class="v3-anno__arc" d="M168.4 310.7 A26 26 0 0 1 183.9 342.6" pathLength="1" style="--d: 4" />
+            <circle class="v3-anno__node" cx="159" cy="335" r="4.5" />
+            <path class="v3-anno__lead" d="M153 330 L 128 296 H 104" pathLength="1" style="--d: 5" />
+            <!-- knee angle -->
+            <path class="v3-anno__leg" d="M182.6 342.5 L 240 360 L 224.5 418" pathLength="1" style="--d: 6" />
+            <path class="v3-anno__arc" d="M232.2 389 A30 30 0 0 1 211.3 351.2" pathLength="1" style="--d: 7" />
+            <circle class="v3-anno__node" cx="240" cy="360" r="4.5" />
+            <path class="v3-anno__lead" d="M246 365 L 282 392 H 304" pathLength="1" style="--d: 8" />
+          </svg>
+          <span class="v3-mono v3-tag v3-tag--fig" style="--d: 0">FIG. 01 — {{ c.hero.imageAlt }}</span>
+          <span class="v3-mono v3-tag v3-tag--bar" style="--d: 3">Bar path</span>
+          <span class="v3-mono v3-tag v3-tag--hip" style="--d: 5">Hüftwinkel 86°</span>
+          <span class="v3-mono v3-tag v3-tag--knee" style="--d: 8">Kniewinkel 92°</span>
+          <span class="v3-mono v3-tag v3-tag--set" style="--d: 9">Set 3 × 8</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ─── 02 Offers: spec sheets ───────────────────────────── -->
+    <section class="v3-sec v3-offers" [id]="c.offers.id" aria-labelledby="v3-offers-h">
+      <div class="v3-wrap">
+        <header class="v3-sec__head">
+          <p class="v3-mono v3-kicker"><span>§ 02</span>{{ c.offers.eyebrow }}</p>
+          <h2 class="v3-h2" id="v3-offers-h">{{ c.offers.title }}</h2>
+        </header>
+        <ol class="v3-offers__grid">
+          @for (o of c.offers.items; track o.title; let i = $index) {
+            <li class="v3-sheet">
+              <div class="v3-sheet__fig">
+                <div class="v3-slot v3-slot--vignette v3-sheet__slot" [attr.data-slot]="'v3-taste-offer-' + (i + 1)" role="img" [attr.aria-label]="o.imageAlt"></div>
+                <span class="v3-mono v3-sheet__figno" aria-hidden="true">FIG. 02.{{ i + 1 }}</span>
+              </div>
+              <h3 class="v3-sheet__title">{{ o.title }}</h3>
+              <dl class="v3-spec">
+                @for (r of specs[i]; track r.k) {
+                  <div class="v3-spec__row"><dt class="v3-mono">{{ r.k }}</dt><dd class="v3-mono">{{ r.v }}</dd></div>
+                }
+              </dl>
+              <p class="v3-sheet__claim">{{ o.claim }}</p>
+              <p class="v3-body">{{ o.body }}</p>
+              <a class="v3-link" [href]="o.cta.href">{{ o.cta.label }}<span class="v3-sr"> zu {{ o.title }}</span></a>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─── 03 Benefits: numbered table ──────────────────────── -->
+    <section class="v3-sec v3-benefits" aria-labelledby="v3-benefits-h">
+      <div class="v3-wrap">
+        <header class="v3-sec__head v3-sec__head--split">
+          <p class="v3-mono v3-kicker"><span>§ 03</span>{{ c.brand.tagline }}</p>
+          <h2 class="v3-h2 v3-h2--long" id="v3-benefits-h">{{ c.benefits.title }}</h2>
+        </header>
+        <ol class="v3-table">
+          @for (b of c.benefits.items; track b.title; let i = $index) {
+            <li class="v3-table__row">
+              <span class="v3-mono v3-table__n" aria-hidden="true">B.{{ pad(i + 1) }}</span>
+              <h3 class="v3-table__title">{{ b.title }}</h3>
+              <p class="v3-body">{{ b.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─── 04 About ─────────────────────────────────────────── -->
+    <section class="v3-sec v3-about" [id]="c.about.id" aria-labelledby="v3-about-h">
+      <div class="v3-wrap v3-about__grid">
+        <figure class="v3-fig v3-about__fig">
+          <span class="v3-crop v3-crop--tl" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--tr" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--bl" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--br" aria-hidden="true"></span>
+          <div class="v3-slot v3-slot--vignette v3-about__slot" data-slot="v3-taste-about" role="img" [attr.aria-label]="c.about.imageAlt"></div>
+          <span class="v3-mono v3-tag v3-tag--fig">FIG. 04 — {{ c.about.imageAlt }}</span>
+        </figure>
+        <div class="v3-about__text">
+          <p class="v3-mono v3-kicker"><span>§ 04</span>{{ c.about.eyebrow }}</p>
+          <h2 class="v3-h2" id="v3-about-h">{{ c.about.title }}</h2>
+          <p class="v3-lead">{{ c.about.intro }}</p>
+          <p class="v3-body">{{ c.about.body }}</p>
+          <dl class="v3-spec v3-quals">
+            @for (q of c.about.qualifications; track q; let i = $index) {
+              <div class="v3-spec__row"><dt class="v3-mono">Q.{{ pad(i + 1) }}</dt><dd class="v3-mono">{{ q }}</dd></div>
+            }
+          </dl>
+          <a class="v3-link" [href]="c.about.cta.href">{{ c.about.cta.label }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 05 Steps: protocol on one hairline axis ──────────── -->
+    <section class="v3-sec v3-steps" aria-labelledby="v3-steps-h">
+      <div class="v3-wrap">
+        <div class="v3-steps__top">
+          <header class="v3-sec__head">
+            <p class="v3-mono v3-kicker"><span>§ 05</span>{{ c.steps.eyebrow }}</p>
+            <h2 class="v3-h2" id="v3-steps-h">{{ c.steps.title }}</h2>
+          </header>
+          <figure class="v3-fig v3-steps__fig">
+            <span class="v3-crop v3-crop--tl" aria-hidden="true"></span>
+            <span class="v3-crop v3-crop--tr" aria-hidden="true"></span>
+            <span class="v3-crop v3-crop--bl" aria-hidden="true"></span>
+            <span class="v3-crop v3-crop--br" aria-hidden="true"></span>
+            <div class="v3-slot v3-slot--vignette v3-steps__slot" data-slot="v3-taste-steps" role="img" [attr.aria-label]="c.steps.imageAlt"></div>
+            <span class="v3-mono v3-tag v3-tag--fig">FIG. 05 — {{ c.steps.imageAlt }}</span>
+          </figure>
+        </div>
+
+        <ol class="v3-protocol">
+          @for (s of c.steps.items; track s.n) {
+            <li class="v3-phase">
+              <span class="v3-phase__node" aria-hidden="true"></span>
+              <p class="v3-mono v3-phase__label" aria-hidden="true">Phase <span [attr.data-tick]="s.n">{{ s.n }}</span></p>
+              <h3 class="v3-phase__title"><span class="v3-sr">{{ s.n }} </span>{{ s.title }}</h3>
+              <p class="v3-body">{{ s.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    @if (c.testimonials.items.length) {
+      <section class="v3-sec v3-quotes" aria-labelledby="v3-quotes-h">
+        <div class="v3-wrap">
+          <header class="v3-sec__head">
+            <p class="v3-mono v3-kicker"><span>§</span>{{ c.testimonials.eyebrow }}</p>
+            <h2 class="v3-h2" id="v3-quotes-h">{{ c.testimonials.title }}</h2>
+          </header>
+          <ul class="v3-quotes__list">
+            @for (t of c.testimonials.items; track $index) {
+              <li><blockquote><p class="v3-lead">„{{ t.quote }}“</p><footer class="v3-mono">{{ t.author }}</footer></blockquote></li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
+
+    <!-- ─── 06 FAQ: numbered Q/A table ───────────────────────── -->
+    <section class="v3-sec v3-faq" [id]="c.faq.id" aria-labelledby="v3-faq-h">
+      <div class="v3-wrap v3-faq__grid">
+        <header class="v3-sec__head">
+          <p class="v3-mono v3-kicker"><span>§ 06</span>{{ c.faq.eyebrow }}</p>
+          <h2 class="v3-h2" id="v3-faq-h">{{ c.faq.title }}</h2>
+        </header>
+        <ol class="v3-faq__list">
+          @for (f of c.faq.items; track f.q; let i = $index) {
+            <li class="v3-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="v3-faq__q"
+                  [id]="'v3-faq-q-' + i"
+                  [attr.aria-expanded]="faqOpen[i]"
+                  [attr.aria-controls]="'v3-faq-a-' + i"
+                  (click)="toggleFaq(i)"
+                >
+                  <span class="v3-mono" aria-hidden="true">Q.{{ pad(i + 1) }}</span>
+                  <span class="v3-faq__qt">{{ f.q }}</span>
+                  <span class="v3-faq__mark" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="v3-faq__a" role="region" [id]="'v3-faq-a-' + i" [attr.aria-labelledby]="'v3-faq-q-' + i" [hidden]="!faqOpen[i]">
+                <span class="v3-mono" aria-hidden="true">A.{{ pad(i + 1) }}</span>
+                <p class="v3-body">{{ f.a }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─── 07 Closing CTA ───────────────────────────────────── -->
+    <section class="v3-cta" [id]="c.cta.id" aria-labelledby="v3-cta-h">
+      <div class="v3-wrap">
+        <div class="v3-cta__sheet">
+          <span class="v3-crop v3-crop--tl" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--tr" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--bl" aria-hidden="true"></span>
+          <span class="v3-crop v3-crop--br" aria-hidden="true"></span>
+          <p class="v3-mono v3-kicker"><span>§ 07</span>{{ c.cta.eyebrow }}</p>
+          <h2 class="v3-cta__h" id="v3-cta-h">{{ c.cta.title }}</h2>
+          <div class="v3-cta__row">
+            <a class="v3-btn v3-btn--lg" [href]="c.cta.button.href">{{ c.cta.button.label }}<span class="v3-btn__arrow" aria-hidden="true">→</span></a>
+            <p class="v3-mono v3-cta__coord">48.2082° N / 16.3738° E</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v3-foot">
+    <div class="v3-wrap v3-foot__grid">
+      <div>
+        <p class="v3-brand__name">{{ c.brand.name }}</p>
+        <p class="v3-mono v3-foot__muted">{{ c.brand.tagline }}</p>
+      </div>
+      <ul class="v3-foot__links">
+        @for (l of c.footer.links; track l.label) {
+          <li><a class="v3-mono" [href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+      <p class="v3-mono v3-foot__muted v3-foot__coord">48.2082° N / 16.3738° E</p>
+    </div>
+  </footer>
+</div>

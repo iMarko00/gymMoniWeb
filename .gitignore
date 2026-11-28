@@ -40,3 +40,17 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Claude Code (local only)
+CLAUDE.md
+docs/
+
+# raw Instagram downloads (large, source only)
+design/instagram-raw/
+
+# internal planning material (repo is public)
+PRODUCT.md
+wireframes/
+design/client-reference/
+design/font-lab/img/
+.impeccable/

@@ -1,0 +1,218 @@
+<div class="v2">
+  <a class="v2-skip" href="#main">Zum Inhalt</a>
+  <div class="v2-grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__brand" href="#top" [attr.aria-label]="c.brand.homeAriaLabel">{{ c.brand.name }}</a>
+    <nav class="bar__nav" aria-label="Hauptnavigation">
+      <ul>
+        @for (l of c.nav.items; track l.label) {
+          <li><a [attr.href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+    </nav>
+    <a class="bar__cta" [attr.href]="c.nav.cta.href">{{ c.nav.cta.label }}</a>
+    <button #menuBtn class="bar__menu" type="button"
+            aria-controls="v2-menu" [attr.aria-expanded]="menuOpen()"
+            (click)="toggleMenu()">
+      <span>{{ c.nav.menuLabel }}</span>
+      <span class="bar__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div id="v2-menu" class="menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <nav aria-label="Menü">
+      <ul class="menu__list">
+        @for (l of c.nav.items; track l.label; let i = $index) {
+          <li [style.--i]="i"><a [attr.href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+      <a class="btn menu__cta" [attr.href]="c.hero.primaryCta.href">
+        <span>{{ c.hero.primaryCta.label }}</span>
+        <svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h25M20 1l5 5-5 5" /></svg>
+      </a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero: full-bleed night shot, slanted headline on the darkest third -->
+    <section class="hero" [id]="c.hero.id" aria-labelledby="v2-h1">
+      <div class="hero__media">
+        <div class="hero__img slot" data-slot="v2-impeccable-hero" role="img" [attr.aria-label]="c.hero.imageAlt"></div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__content">
+        <h1 id="v2-h1" class="hero__title">
+          @for (line of c.hero.headline; track line; let i = $index; let last = $last) {
+            <span class="hero__line" [style.--i]="i" [class.is-accent]="last">{{ line }}</span>
+          }
+        </h1>
+        <p class="hero__lead">{{ c.hero.lead }}</p>
+        <div class="hero__actions">
+          <a class="btn" [attr.href]="c.hero.primaryCta.href">
+            <span>{{ c.hero.primaryCta.label }}</span>
+            <svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h25M20 1l5 5-5 5" /></svg>
+          </a>
+          <a class="ghost" [attr.href]="c.hero.secondaryCta.href">{{ c.hero.secondaryCta.label }}</a>
+        </div>
+      </div>
+
+      <div class="hero__meter label" aria-hidden="true">
+        <span>{{ c.hero.eyebrow }}</span>
+        <span class="hero__streaks"><i></i><i></i><i></i></span>
+        <span>{{ c.hero.note }}</span>
+      </div>
+    </section>
+
+    <!-- Offers: staggered along the diagonal -->
+    <section class="sec offers" [id]="c.offers.id" aria-labelledby="v2-offers">
+      <div class="sec__head" data-reveal>
+        <h2 id="v2-offers" class="display">{{ c.offers.title }}</h2>
+        <p class="label">{{ c.offers.eyebrow }} / 0{{ c.offers.items.length }}</p>
+        <span class="speed" aria-hidden="true"></span>
+      </div>
+
+      <ol class="offers__list">
+        @for (o of c.offers.items; track o.title; let i = $index) {
+          <li class="offer" [style.--i]="i" data-reveal>
+            <div class="offer__media">
+              <div class="slot offer__img" [attr.data-slot]="'v2-impeccable-offer-' + (i + 1)" role="img" [attr.aria-label]="o.imageAlt"></div>
+            </div>
+            <div class="offer__text">
+              <p class="label offer__n" aria-hidden="true"><b>{{ pad(i) }}</b> / 0{{ c.offers.items.length }}</p>
+              <h3 class="offer__title">{{ o.title }}</h3>
+              <p class="offer__claim">{{ o.claim }}</p>
+              <p class="offer__body">{{ o.body }}</p>
+              <a class="more" [attr.href]="o.cta.href" [attr.aria-label]="o.cta.label + ': ' + o.title">
+                {{ o.cta.label }}
+                <svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h25M20 1l5 5-5 5" /></svg>
+              </a>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- Benefits -->
+    <section class="sec benefits" aria-labelledby="v2-benefits">
+      <h2 id="v2-benefits" class="display benefits__title" data-reveal>{{ c.benefits.title }}</h2>
+      <ol class="benefits__list">
+        @for (b of c.benefits.items; track b.title; let i = $index) {
+          <li class="benefit" data-reveal>
+            <span class="speed" aria-hidden="true"></span>
+            <span class="benefit__n label" aria-hidden="true">{{ pad(i) }}</span>
+            <h3 class="benefit__title">{{ b.title }}</h3>
+            <p>{{ b.text }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- About -->
+    <section class="sec about" [id]="c.about.id" aria-labelledby="v2-about">
+      <div class="about__media" data-reveal>
+        <div class="slot about__img" data-slot="v2-impeccable-about" role="img" [attr.aria-label]="c.about.imageAlt"></div>
+      </div>
+      <div class="about__text">
+        <h2 id="v2-about" class="display about__title" data-reveal>{{ c.about.title }}</h2>
+        <p class="label about__tag">{{ c.about.eyebrow }}</p>
+        <p class="about__intro">{{ c.about.intro }}</p>
+        <p class="about__body">{{ c.about.body }}</p>
+        <ul class="about__quals label">
+          @for (q of c.about.qualifications; track q) { <li>{{ q }}</li> }
+        </ul>
+        <a class="more" [attr.href]="c.about.cta.href">
+          {{ c.about.cta.label }}
+          <svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h25M20 1l5 5-5 5" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Steps: a horizontal track with speed lines between stations -->
+    <section class="steps" aria-labelledby="v2-steps">
+      <div class="steps__band">
+        <div class="slot steps__img" data-slot="v2-impeccable-steps" role="img" [attr.aria-label]="c.steps.imageAlt"></div>
+      </div>
+      <div class="sec steps__inner">
+        <div class="sec__head" data-reveal>
+          <h2 id="v2-steps" class="display">{{ c.steps.title }}</h2>
+          <p class="label">{{ c.steps.eyebrow }}</p>
+          <span class="speed" aria-hidden="true"></span>
+        </div>
+        <ol class="track">
+          @for (s of c.steps.items; track s.n; let i = $index) {
+            <li class="track__step" [style.--i]="i" data-reveal>
+              <div class="track__head">
+                <span class="track__n" aria-hidden="true">{{ s.n }}</span>
+                <span class="track__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <h3 class="track__title">{{ s.title }}</h3>
+              <p>{{ s.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    @if (c.testimonials.items.length) {
+      <section class="sec quotes" aria-labelledby="v2-quotes">
+        <div class="sec__head">
+          <h2 id="v2-quotes" class="display">{{ c.testimonials.title }}</h2>
+          <p class="label">{{ c.testimonials.eyebrow }}</p>
+        </div>
+        <ul class="quotes__list">
+          @for (t of c.testimonials.items; track t.author) {
+            <li><blockquote><p>{{ t.quote }}</p></blockquote><p class="label">{{ t.author }}</p></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- FAQ -->
+    <section class="sec faq" [id]="c.faq.id" aria-labelledby="v2-faq">
+      <div class="sec__head faq__head" data-reveal>
+        <h2 id="v2-faq" class="display">{{ c.faq.title }}</h2>
+        <p class="label">{{ c.faq.eyebrow }}</p>
+      </div>
+      <ul class="faq__list">
+        @for (f of c.faq.items; track f.q; let i = $index) {
+          <li class="faq__item" [class.is-open]="openFaq() === i">
+            <h3>
+              <button type="button" class="faq__q" [id]="'v2-q-' + i"
+                      [attr.aria-expanded]="openFaq() === i" [attr.aria-controls]="'v2-a-' + i"
+                      (click)="toggleFaq(i)">
+                <span>{{ f.q }}</span>
+                <span class="faq__sign" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__a" [id]="'v2-a-' + i" role="region" [attr.aria-labelledby]="'v2-q-' + i">
+              <div><p>{{ f.a }}</p></div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- Closing CTA: the ember slab cut on the diagonal -->
+    <section class="cta" [id]="c.cta.id" aria-labelledby="v2-cta">
+      <div class="cta__slab">
+        <p class="label cta__eyebrow">{{ c.cta.eyebrow }}</p>
+        <h2 id="v2-cta" class="cta__title" data-reveal>{{ c.cta.title }}</h2>
+        <a class="btn btn--dark" [attr.href]="c.cta.button.href">
+          <span>{{ c.cta.button.label }}</span>
+          <svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h25M20 1l5 5-5 5" /></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="foot__brand" href="#top" [attr.aria-label]="c.brand.homeAriaLabel">{{ c.brand.name }}</a>
+    <p class="label foot__tag">{{ c.brand.tagline }}</p>
+    <ul class="foot__links">
+      @for (l of c.footer.links; track l.label) { <li><a [attr.href]="l.href">{{ l.label }}</a></li> }
+    </ul>
+    <p class="label foot__coords">48.2082° N, 16.3738° E</p>
+  </footer>
+</div>

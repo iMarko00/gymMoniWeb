@@ -50,7 +50,13 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/style-lab.entry.ts",
+                  "with": "src/style-lab.entry.dev.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

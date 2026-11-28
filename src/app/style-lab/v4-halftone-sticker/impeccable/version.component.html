@@ -1,0 +1,240 @@
+<div class="v4">
+  <a class="v4-skip" href="#main">Zum Inhalt</a>
+
+  <header class="bar">
+    <a class="bar__brand" href="#top" [attr.aria-label]="c.brand.homeAriaLabel">{{ c.brand.name }}</a>
+    <nav class="bar__nav" aria-label="Hauptnavigation">
+      <ul>
+        @for (l of c.nav.items; track l.label) {
+          <li><a [attr.href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+    </nav>
+    <a class="bar__cta" [attr.href]="c.nav.cta.href">{{ c.nav.cta.label }}</a>
+    <button #menuBtn class="bar__menu" type="button"
+            aria-controls="v4-menu" [attr.aria-expanded]="menuOpen()"
+            (click)="toggleMenu()">
+      <span>{{ c.nav.menuLabel }}</span>
+      <span class="bar__burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div id="v4-menu" class="menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <nav aria-label="Menü">
+      <ul class="menu__list">
+        @for (l of c.nav.items; track l.label; let i = $index) {
+          <li [style.--r]="tilt[i] / 2 + 'deg'"><a [attr.href]="l.href">{{ l.label }}</a></li>
+        }
+      </ul>
+      <a class="cta-btn menu__cta" [attr.href]="c.hero.primaryCta.href">{{ c.hero.primaryCta.label }}</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero: Monika as a halftone sticker slapped over a dot field, headline behind -->
+    <section class="hero" [id]="c.hero.id" aria-labelledby="v4-h1">
+      <div class="hero__field" aria-hidden="true"></div>
+
+      <div class="hero__sticker" data-reveal>
+        <div class="diecut">
+          <div class="halftone hero__slot" data-slot="v4-impeccable-hero" role="img" [attr.aria-label]="c.hero.imageAlt"></div>
+        </div>
+        <span class="burst hero__burst" [style.--burst]="burst" aria-hidden="true">
+          <span class="burst__shape"></span>
+          <span class="burst__text">{{ c.hero.note }}</span>
+        </span>
+        <span class="stamp hero__stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="v4-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" /></defs>
+            <circle class="stamp__disc" cx="60" cy="60" r="58" />
+            <circle class="stamp__ring" cx="60" cy="60" r="53" />
+            <circle class="stamp__ring" cx="60" cy="60" r="32" />
+            <text class="stamp__text"><textPath href="#v4-ring" textLength="262" lengthAdjust="spacing">{{ c.hero.eyebrow }} ·</textPath></text>
+            <path class="stamp__star" d="M60 44l4.2 10.4 11.2 1-8.6 7.2 2.8 11L60 67.6 50.4 73.6l2.8-11-8.6-7.2 11.2-1z" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="hero__copy">
+        <h1 id="v4-h1" class="hero__title">
+          @for (line of c.hero.headline; track line; let i = $index; let last = $last) {
+            <span class="hero__line" [class.is-label]="last" [style.--r]="tilt[i] / 1.5 + 'deg'"><span>{{ line }}</span></span>
+          }
+        </h1>
+        <p class="hero__lead">{{ c.hero.lead }}</p>
+        <div class="hero__actions">
+          <a class="cta-btn" [attr.href]="c.hero.primaryCta.href">
+            {{ c.hero.primaryCta.label }}
+            <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M0 7h21M15 1l6 6-6 6" /></svg>
+          </a>
+          <a class="link" [attr.href]="c.hero.secondaryCta.href">{{ c.hero.secondaryCta.label }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        @for (k of [0, 1, 2, 3]; track k) {
+          <span class="marquee__run">
+            @for (w of ticker; track w) {
+              <span>{{ w }}</span>
+              <svg class="marquee__star" viewBox="0 0 20 20"><path d="M10 0l2.6 6.4L19.5 7l-5.3 4.4L16 18.2 10 14.5 4 18.2l1.8-6.8L.5 7l6.9-.6z" /></svg>
+            }
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Offers: three stickers -->
+    <section class="sec offers" [id]="c.offers.id" aria-labelledby="v4-offers">
+      <div class="sec__head">
+        <h2 id="v4-offers" class="display">{{ c.offers.title }}</h2>
+        <span class="tag" aria-hidden="true">{{ c.offers.eyebrow }}</span>
+      </div>
+      <ol class="offers__list">
+        @for (o of c.offers.items; track o.title; let i = $index) {
+          <li class="sticker offer" [style.--r]="tilt[i + 1] + 'deg'" data-reveal>
+            <div class="sticker__print">
+              <div class="offer__fig">
+                <div class="halftone halftone--sm offer__slot" [attr.data-slot]="'v4-impeccable-offer-' + (i + 1)" role="img" [attr.aria-label]="o.imageAlt"></div>
+                <span class="offer__n" aria-hidden="true">{{ pad(i) }}</span>
+              </div>
+              <div class="offer__body">
+                <h3 class="offer__title">{{ o.title }}</h3>
+                <p class="offer__claim">{{ o.claim }}</p>
+                <p>{{ o.body }}</p>
+                <a class="link" [attr.href]="o.cta.href" [attr.aria-label]="o.cta.label + ': ' + o.title">{{ o.cta.label }}</a>
+              </div>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- Benefits: a stack of rotated labels -->
+    <section class="sec benefits" aria-labelledby="v4-benefits">
+      <h2 id="v4-benefits" class="display benefits__title">{{ c.benefits.title }}</h2>
+      <ol class="labels">
+        @for (b of c.benefits.items; track b.title; let i = $index) {
+          <li class="label" [class.label--blue]="i % 2 === 1" [style.--r]="tilt[i + 2] / 1.6 + 'deg'" data-reveal>
+            <span class="label__n" aria-hidden="true">{{ pad(i) }}</span>
+            <h3 class="label__title">{{ b.title }}</h3>
+            <p>{{ b.text }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- About: the one Pop Blue section -->
+    <section class="about" [id]="c.about.id" aria-labelledby="v4-about">
+      <div class="about__inner">
+        <div class="about__media">
+          <div class="sticker about__sticker" style="--r: 3deg" data-reveal>
+            <div class="sticker__print sticker__print--bare">
+              <div class="halftone about__slot" data-slot="v4-impeccable-about" role="img" [attr.aria-label]="c.about.imageAlt"></div>
+            </div>
+          </div>
+          <ul class="about__quals">
+            @for (q of c.about.qualifications; track q; let i = $index) {
+              <li class="chip" [style.--r]="tilt[i] + 'deg'">{{ q }}</li>
+            }
+          </ul>
+        </div>
+        <div class="about__text">
+          <h2 id="v4-about" class="display about__title">{{ c.about.title }}</h2>
+          <span class="tag tag--white" aria-hidden="true">{{ c.about.eyebrow }}</span>
+          <p class="about__intro">{{ c.about.intro }}</p>
+          <p class="about__body">{{ c.about.body }}</p>
+          <a class="link link--white" [attr.href]="c.about.cta.href">{{ c.about.cta.label }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps: numbered stamps -->
+    <section class="sec steps" aria-labelledby="v4-steps">
+      <div class="sec__head">
+        <h2 id="v4-steps" class="display">{{ c.steps.title }}</h2>
+        <span class="tag" aria-hidden="true">{{ c.steps.eyebrow }}</span>
+      </div>
+      <div class="steps__grid">
+        <div class="sticker steps__sticker" style="--r: -2deg" data-reveal>
+          <div class="sticker__print sticker__print--bare">
+            <div class="halftone halftone--sm steps__slot" data-slot="v4-impeccable-steps" role="img" [attr.aria-label]="c.steps.imageAlt"></div>
+          </div>
+        </div>
+        <ol class="stamps">
+          @for (s of c.steps.items; track s.n; let i = $index) {
+            <li class="step" data-reveal>
+              <span class="step__stamp" [style.--r]="tilt[i] * 3 + 'deg'" aria-hidden="true">{{ s.n }}</span>
+              <div>
+                <h3 class="step__title">{{ s.title }}</h3>
+                <p>{{ s.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    @if (c.testimonials.items.length) {
+      <section class="sec quotes" aria-labelledby="v4-quotes">
+        <div class="sec__head">
+          <h2 id="v4-quotes" class="display">{{ c.testimonials.title }}</h2>
+          <span class="tag" aria-hidden="true">{{ c.testimonials.eyebrow }}</span>
+        </div>
+        <ul class="quotes__list">
+          @for (t of c.testimonials.items; track t.author; let i = $index) {
+            <li class="sticker" [style.--r]="tilt[i] + 'deg'"><div class="sticker__print"><blockquote><p>{{ t.quote }}</p></blockquote><p class="tag">{{ t.author }}</p></div></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- FAQ -->
+    <section class="sec faq" [id]="c.faq.id" aria-labelledby="v4-faq">
+      <div class="sec__head">
+        <h2 id="v4-faq" class="display">{{ c.faq.title }}</h2>
+        <span class="tag" aria-hidden="true">{{ c.faq.eyebrow }}</span>
+      </div>
+      <div class="sticker faq__sheet" style="--r: -0.6deg">
+        <ul class="sticker__print faq__list">
+          @for (f of c.faq.items; track f.q; let i = $index) {
+            <li class="faq__item" [class.is-open]="openFaq() === i">
+              <h3>
+                <button type="button" class="faq__q" [id]="'v4-q-' + i"
+                        [attr.aria-expanded]="openFaq() === i" [attr.aria-controls]="'v4-a-' + i"
+                        (click)="toggleFaq(i)">
+                  <span>{{ f.q }}</span>
+                  <span class="faq__sign" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" [id]="'v4-a-' + i" role="region" [attr.aria-labelledby]="'v4-q-' + i">
+                <div><p>{{ f.a }}</p></div>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta" [id]="c.cta.id" aria-labelledby="v4-cta">
+      <div class="cta__hatch" aria-hidden="true"></div>
+      <span class="tag cta__tag" aria-hidden="true">{{ c.cta.eyebrow }}</span>
+      <h2 id="v4-cta" class="cta__title">{{ c.cta.title }}</h2>
+      <a class="cta-btn cta-btn--xl" [attr.href]="c.cta.button.href">
+        {{ c.cta.button.label }}
+        <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M0 7h21M15 1l6 6-6 6" /></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__brand">{{ c.brand.name }}</p>
+    <p class="foot__tag">{{ c.brand.tagline }}</p>
+    <ul class="foot__links">
+      @for (l of c.footer.links; track l.label) { <li><a [attr.href]="l.href">{{ l.label }}</a></li> }
+    </ul>
+  </footer>
+</div>
